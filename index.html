@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gudnyt | Peaceful Rest</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite;
+            opacity: var(--opacity);
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: var(--opacity); transform: scale(1); }
+            50% { opacity: 0.2; transform: scale(0.8); }
+        }
+        
+        .moon {
+            position: fixed;
+            top: 10%;
+            right: 10%;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle at 30% 30%, #fef3c7, #fbbf24);
+            border-radius: 50%;
+            box-shadow: 0 0 60px rgba(251, 191, 36, 0.3), inset -20px -20px 40px rgba(0,0,0,0.1);
+            z-index: 1;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .content-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        
+        .handwritten {
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .fade-in {
+            animation: fadeIn 2s ease-out forwards;
+            opacity: 0;
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        
+        .slide-up {
+            animation: slideUp 1.5s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+        
+        .signature-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: draw 3s ease-out forwards 1s;
+        }
+        
+        @keyframes draw {
+            to { stroke-dashoffset: 0; }
+        }
+        
+        .breathing-circle {
+            animation: breathe 4s ease-in-out infinite;
+        }
+        
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.6; }
+        }
+    </style>
+</head>
+<body class="text-slate-200 relative">
+
+    <!-- Animated Stars Background -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- Moon -->
+    <div class="moon"></div>
+    
+    <!-- Breathing ambient circles -->
+    <div class="fixed inset-0 flex items-center justify-center pointer-events-none z-0">
+        <div class="breathing-circle absolute w-96 h-96 bg-blue-500 rounded-full blur-3xl opacity-20"></div>
+        <div class="breathing-circle absolute w-64 h-64 bg-purple-500 rounded-full blur-3xl opacity-20" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-10 min-h-screen flex items-center justify-center px-4 py-12">
+        <div class="max-w-2xl w-full">
+            
+            <!-- Header -->
+            <div class="text-center mb-12 fade-in">
+                <h1 class="text-6xl md:text-7xl font-light text-transparent bg-clip-text bg-gradient-to-r from-blue-200 via-purple-200 to-pink-200 glow-text mb-2">
+                    Gudnyt
+                </h1>
+                <div class="h-px w-24 bg-gradient-to-r from-transparent via-blue-400 to-transparent mx-auto mt-4"></div>
+            </div>
+
+            <!-- Content Card -->
+            <div class="content-card rounded-3xl p-8 md:p-12 slide-up" style="animation-delay: 0.5s;">
+                
+                <!-- Prayer Section -->
+                <div class="mb-10 text-center">
+                    <div class="inline-block mb-4">
+                        <svg class="w-8 h-8 text-blue-300 opacity-70" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2Z"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl text-blue-200 mb-6 tracking-wide font-light">A Night Prayer</h2>
+                    <p class="text-xl md:text-2xl leading-relaxed text-slate-300 font-light italic">
+                        "As the stars watch over the sleeping world, may your heart find peace in the quiet. Let go of today's worries, for tomorrow belongs to tomorrow. May angels guard your dreams and love wrap you like a warm blanket until morning light."
+                    </p>
+                </div>
+
+                <!-- Divider -->
+                <div class="flex items-center justify-center mb-10">
+                    <div class="h-px w-16 bg-gradient-to-r from-transparent to-blue-400 opacity-50"></div>
+                    <div class="mx-4 text-blue-300 opacity-50">✦</div>
+                    <div class="h-px w-16 bg-gradient-to-l from-transparent to-blue-400 opacity-50"></div>
+                </div>
+
+                <!-- Encouragement Section -->
+                <div class="text-center mb-12">
+                    <h2 class="text-2xl text-purple-200 mb-6 tracking-wide font-light">Words of Comfort</h2>
+                    <p class="text-lg md:text-xl leading-relaxed text-slate-300 font-light">
+                        Rest easy knowing that you did your best today. Every small step forward matters, and every moment of kindness you shared has made the world a little brighter. You are enough, exactly as you are. Sleep now, and let your soul recharge for the beautiful possibilities that await you with the sunrise.
+                    </p>
+                </div>
+
+                <!-- Signature Section -->
+                <div class="flex flex-col items-center justify-center mt-12 pt-8 border-t border-slate-700/30">
+                    <p class="text-sm text-slate-500 mb-3 tracking-widest uppercase text-xs">Created with care by</p>
+                    
+                    <!-- Handwritten Signature -->
+                    <div class="relative">
+                        <svg class="w-48 h-20" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path class="signature-path" 
+                                  d="M10 40 Q 20 20, 40 35 T 70 30 Q 80 25, 90 35 T 120 30 Q 130 20, 140 35 T 170 25 Q 180 20, 190 30" 
+                                  stroke="url(#gradient)" 
+                                  stroke-width="2.5" 
+                                  stroke-linecap="round" 
+                                  fill="none"/>
+                            <defs>
+                                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#93c5fd;stop-opacity:1" />
+                                    <stop offset="50%" style="stop-color:#c4b5fd;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#f9a8d4;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="handwritten text-4xl text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-purple-300 to-pink-300 text-center -mt-2">
+                            Keanu
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 flex items-center gap-2 text-slate-600 text-xs">
+                        <span class="w-1 h-1 bg-slate-600 rounded-full"></span>
+                        <span>2026</span>
+                        <span class="w-1 h-1 bg-slate-600 rounded-full"></span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="text-center mt-8 text-slate-500 text-sm font-light opacity-60">
+                <p>Sweet dreams • Peaceful rest • New beginnings</p>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // Generate random stars
+        const starsContainer = document.getElementById('stars');
+        const starCount = 100;
+        
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+            star.style.setProperty('--opacity', Math.random() * 0.7 + 0.3);
+            star.style.animationDelay = Math.random() * 5 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Add subtle parallax effect on mouse move
+        document.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            
+            const moon = document.querySelector('.moon');
+            moon.style.transform = `translate(${mouseX * 20}px, ${mouseY * 20}px)`;
+        });
+
+        // Breathing animation sync with text
+        const contentCard = document.querySelector('.content-card');
+        contentCard.addEventListener('mouseenter', () => {
+            contentCard.style.transform = 'scale(1.02)';
+            contentCard.style.transition = 'transform 0.5s ease';
+        });
+        
+        contentCard.addEventListener('mouseleave', () => {
+            contentCard.style.transform = 'scale(1)';
+        });
+    </script>
+</body>
+</html>
